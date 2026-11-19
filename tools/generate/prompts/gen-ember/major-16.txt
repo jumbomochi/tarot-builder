@@ -1,0 +1,18 @@
+[Rebuilt on 2026-11-19 from the generator code; prompts were not saved when this card was made. It should match what was sent: same code and settings.]
+
+Use the image-generator subagent (invoke_subagent with TypeName "image-generator") exactly once to create one image. Do not create, edit or delete any other files and do not run shell commands. When it finishes, reply with only the absolute path of the saved image file.
+
+Brief to give the image-generator, verbatim:
+---
+A tarot card illustration. Portrait orientation, 9:16 aspect ratio, full-bleed.
+
+STYLE: Matte pure-black background with generous empty black space. One central subject floating mid-card under a soft overhead spotlight, with a faint oval pool of light beneath it. Figures and animals are smooth porcelain-white and sculptural, faces masked, serene or turned away. Rich molten gold and amber supply all the colour: glowing embers, drifting gold sparks, gold-leaf discs, warm firelight, glass vessels catching golden light. Soft cinematic lighting, painterly 3D digital rendering, high contrast, minimal, quiet and elegant.
+
+SUBJECT - The Tower (Sudden upheaval that breaks down false structures and reveals truth). A minimal symbolic reinterpretation with one central subject; drop background scenery and keep only the essential figures and symbols floating in the black space.
+Traditional imagery to reinterpret (simplify as the style requires): A tall stone tower on a rocky peak is struck by lightning, and its crown-shaped top is blasted off. Flames burst from the windows as two figures fall headfirst through the air. Small flame-like drops rain down against a black sky.
+Key symbols to include: Lightning bolt, Falling crown, Falling figures, Tower on a rock.
+
+STYLE REFERENCE: use the image at tools/generate/.work/gen-ember/style-reference.jpg as the style reference. Match its rendering, palette, lighting, background and finish exactly, but do not copy its subject or composition.
+
+RULES: No text, letters, numbers, captions, titles or logos anywhere in the image. Leave the bottom eighth of the image empty black except for one thin, dim silver horizontal hairline.
+---

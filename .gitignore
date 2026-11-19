@@ -11,3 +11,4 @@ tools/generate/.work/
 
 # Personal decks never live in the repo (they are stored in the browser), but just in case
 assets/decks-private/
+__pycache__/

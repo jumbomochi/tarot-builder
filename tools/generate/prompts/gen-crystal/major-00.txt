@@ -1,0 +1,16 @@
+[Rebuilt on 2026-11-19 from the generator code; prompts were not saved when this card was made. It should match what was sent: same code and settings.]
+
+Use the image-generator subagent (invoke_subagent with TypeName "image-generator") exactly once to create one image. Do not create, edit or delete any other files and do not run shell commands. When it finishes, reply with only the absolute path of the saved image file.
+
+Brief to give the image-generator, verbatim:
+---
+A tarot card illustration. Portrait orientation, 9:16 aspect ratio, full-bleed.
+
+STYLE: Luminous fantasy digital painting. Ethereal figures with long flowing hair and gowns, delicate features, glowing skin. Crystal, ice, quartz and starlight everywhere, with soft bloom and sparkling light. Palette of icy blue, violet, silver, pale rose and moonlit white. Enchanted, otherworldly, fairy-tale atmosphere, highly detailed.
+
+SUBJECT - The Fool (A fresh start taken with an open heart and a leap of faith). A full fantasy scene based on the traditional card, set in an enchanted crystalline world.
+Traditional imagery to reinterpret (simplify as the style requires): A young traveler in a bright patterned tunic strides toward the edge of a cliff, gazing upward rather than at the drop. He carries a small bundle on a staff over his shoulder and a white rose in his other hand. A small white dog leaps at his heels, and a white sun shines in a yellow sky above snow-capped mountains.
+Key symbols to include: Cliff edge, White rose, Bundle on a staff, White dog, Snowy mountains.
+
+RULES: No text, letters, numbers, captions, titles or logos anywhere in the image. Soft silver filigree border around the whole image, with no lettering.
+---

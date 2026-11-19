@@ -61,19 +61,30 @@ per call, from two descriptions written for this project: the **look** (`themes.
 artists that inspired a theme; the site credits them ("Style inspired by …") and says the images are
 AI-generated, not the original artwork.
 
+Each deck has story art for the 22 Major Arcana and 16 court cards. Ace to Ten of each suit are **pip
+cards**: `agy` draws five parts per deck (an empty background and one object per suit, kept in
+`tools/generate/parts/<theme>/`), and `tools/generate/pips.py` lays the objects out in fixed
+playing-card positions, so every count is exact. That is about 43 images per deck instead of 78.
+Story-scene versions of Ace to Ten are kept as well, in `assets/decks/<theme>/scenes/`, so decks can move
+to full scenes over time.
+
 ```sh
-python3 -I tools/generate/generate.py gen-ember --cards pilot          # 5 test cards
-python3 -I tools/generate/generate.py gen-ember --cards all --jobs 2   # the full 78 (skips existing)
-python3 -I tools/generate/generate.py all --cards pilot                # test every theme
-python3 -I tools/generate/generate.py gen-ember --cards cups-07 --force  # redo one card
+python3 -I tools/generate/generate.py gen-ember --cards pilot              # 5 test cards
+python3 -I tools/generate/generate.py gen-ember,gen-aeon --cards all --wait  # story cards + pip parts, in order
+python3 -I tools/generate/generate.py gen-ember --cards scenes --wait      # scene art for Ace to Ten
+python3 -I tools/generate/generate.py gen-ember --cards cups-12 --force    # redo one card
+python3 -I tools/generate/pips.py gen-ember                                # rebuild the pip cards (no quota)
 ```
 
 - The Fool is generated first and becomes the style reference for the rest of that deck.
 - `agy` runs with `--sandbox --mode accept-edits`; permission checks are never skipped.
 - Output: `assets/decks/<theme>/<card-id>.jpg` (560px wide). `data/decks-generated.js` is rewritten
   after every card; missing cards show a "not generated yet" placeholder.
-- Logs: `tools/generate/logs/<theme>.jsonl`. Roughly 45–60 s per card on your Antigravity quota.
-- Add a theme by adding an entry to `themes.json`.
+- Every prompt sent is saved in `tools/generate/prompts/<theme>/` (with local paths removed).
+- The Gemini image quota is small: about 7 images per 5 hours, with a longer lockout after roughly 30 in a
+  day. On a quota error the run stops; with `--wait` it sleeps until the reset and carries on.
+- Logs: `tools/generate/logs/` (not committed: they contain local paths).
+- Add a theme by adding an entry to `themes.json` (including `plate`, `pipBackdrop` and `pipArea`).
 
 ## Image sources
 

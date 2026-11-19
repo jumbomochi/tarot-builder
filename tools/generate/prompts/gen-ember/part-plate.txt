@@ -1,0 +1,16 @@
+Use the image-generator subagent (invoke_subagent with TypeName "image-generator") exactly once to create one image. Do not create, edit or delete any other files and do not run shell commands. When it finishes, reply with only the absolute path of the saved image file.
+
+Brief to give the image-generator, verbatim:
+---
+An empty tarot card background. Portrait orientation, 9:16 aspect ratio, full-bleed.
+
+STYLE: Matte pure-black background with generous empty black space. One central subject floating mid-card under a soft overhead spotlight, with a faint oval pool of light beneath it. Figures and animals are smooth porcelain-white and sculptural, faces masked, serene or turned away. Rich molten gold and amber supply all the colour: glowing embers, drifting gold sparks, gold-leaf discs, warm firelight, glass vessels catching golden light. Soft cinematic lighting, painterly 3D digital rendering, high contrast, minimal, quiet and elegant.
+Ignore any mention of figures or subjects in the style: this image is only the background.
+
+BACKGROUND TO PAINT: Matte pure-black empty stage: a soft overhead spotlight cone falling from the top centre and fading downward, a faint warm oval pool of light near the bottom, and one thin, dim silver horizontal hairline in the bottom eighth. Nothing else.
+It must stay empty: no people, animals, objects, emblems, symbols, text or numbers. Small objects will be placed on it later, so keep the middle area calm and uncluttered.
+
+STYLE REFERENCE: use the image at tools/generate/.work/gen-ember/style-reference.jpg as the style reference. Match its rendering, palette, lighting and finish, but do not copy its subject, composition or background.
+
+RULES: No text, letters, numbers, captions, titles or logos anywhere in the image.
+---

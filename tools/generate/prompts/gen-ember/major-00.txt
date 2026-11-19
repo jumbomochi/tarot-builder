@@ -1,0 +1,16 @@
+[Rebuilt on 2026-11-19 from the generator code; prompts were not saved when this card was made. The first five Ember & Ivory cards used an earlier draft of this wording.]
+
+Use the image-generator subagent (invoke_subagent with TypeName "image-generator") exactly once to create one image. Do not create, edit or delete any other files and do not run shell commands. When it finishes, reply with only the absolute path of the saved image file.
+
+Brief to give the image-generator, verbatim:
+---
+A tarot card illustration. Portrait orientation, 9:16 aspect ratio, full-bleed.
+
+STYLE: Matte pure-black background with generous empty black space. One central subject floating mid-card under a soft overhead spotlight, with a faint oval pool of light beneath it. Figures and animals are smooth porcelain-white and sculptural, faces masked, serene or turned away. Rich molten gold and amber supply all the colour: glowing embers, drifting gold sparks, gold-leaf discs, warm firelight, glass vessels catching golden light. Soft cinematic lighting, painterly 3D digital rendering, high contrast, minimal, quiet and elegant.
+
+SUBJECT - The Fool (A fresh start taken with an open heart and a leap of faith). A minimal symbolic reinterpretation with one central subject; drop background scenery and keep only the essential figures and symbols floating in the black space.
+Traditional imagery to reinterpret (simplify as the style requires): A young traveler in a bright patterned tunic strides toward the edge of a cliff, gazing upward rather than at the drop. He carries a small bundle on a staff over his shoulder and a white rose in his other hand. A small white dog leaps at his heels, and a white sun shines in a yellow sky above snow-capped mountains.
+Key symbols to include: Cliff edge, White rose, Bundle on a staff, White dog, Snowy mountains.
+
+RULES: No text, letters, numbers, captions, titles or logos anywhere in the image. Leave the bottom eighth of the image empty black except for one thin, dim silver horizontal hairline.
+---
