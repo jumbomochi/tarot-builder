@@ -65,6 +65,8 @@ Each deck has story art for the 22 Major Arcana and 16 court cards. Ace to Ten o
 cards**: `agy` draws five parts per deck (an empty background and one object per suit, kept in
 `tools/generate/parts/<theme>/`), and `tools/generate/pips.py` lays the objects out in fixed
 playing-card positions, so every count is exact. That is about 43 images per deck instead of 78.
+A busy background is softened behind the pips and each pip gets a faint shadow, so the count reads at a
+glance; thin objects (wands, swords) are drawn taller where the layout leaves room.
 Story-scene versions of Ace to Ten are kept as well, in `assets/decks/<theme>/scenes/`, so decks can move
 to full scenes over time.
 
@@ -82,9 +84,10 @@ python3 -I tools/generate/pips.py gen-ember                                # reb
   after every card; missing cards show a "not generated yet" placeholder.
 - Every prompt sent is saved in `tools/generate/prompts/<theme>/` (with local paths removed).
 - The Gemini image quota is small: about 7 images per 5 hours, with a longer lockout after roughly 30 in a
-  day. On a quota error the run stops; with `--wait` it sleeps until the reset and carries on.
+  day, and a lockout of about 6 days after roughly 65 in a week. On a quota error the run stops; with
+`--wait` it sleeps until the reset and carries on.
 - Logs: `tools/generate/logs/` (not committed: they contain local paths).
-- Add a theme by adding an entry to `themes.json` (including `plate`, `pipBackdrop` and `pipArea`).
+- Add a theme by adding an entry to `themes.json` (including `plate`, `pipBackdrop` and `pipArea`; `pipCalm` is optional).
 
 ## Image sources
 

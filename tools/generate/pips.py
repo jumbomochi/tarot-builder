@@ -13,7 +13,7 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -36,6 +36,8 @@ LAYOUT = {
     9: [(x, y) for y in ROWS4 for x in (L, R)] + [(C, 0.5)],
     10: [(x, y) for y in ROWS4 for x in (L, R)] + [(C, 1 / 6), (C, 5 / 6)],
 }
+THIN = 0.35  # pips narrower than this (width / height) are drawn taller where the layout leaves room
+EDGE = 0.05  # keep every pip at least this far (card fraction) from the top and bottom edges
 
 
 def parts_dir(theme_id):
@@ -68,17 +70,56 @@ def fit(pip, bw, bh):
     return pip.resize((max(1, round(pip.width * k)), max(1, round(pip.height * k))), Image.LANCZOS)
 
 
+def calm(plate, top, bottom, strength=None):
+    """Quieten a busy background behind the pips: soften it, lower its contrast and darken it a little, inside a
+    soft panel over the pip area, so the texture stays but stops fighting the pips. Strength 0..1 (theme field
+    `pipCalm`); None measures the contrast there (a plain or dark backdrop gets 0, Aeon's stained glass gets 1)."""
+    w, h = plate.size
+    y0, y1 = max(0, round(h * (top - 0.1))), min(h, round(h * (bottom + 0.1)))
+    area = np.asarray(plate.convert("L").crop((round(w * 0.15), y0, round(w * 0.85), y1))).astype(float)
+    if strength is None:
+        strength = float(np.clip((area.std() - 20) / 20, 0, 1))
+    if strength <= 0:
+        return plate
+    a = np.asarray(plate.filter(ImageFilter.GaussianBlur(w / 140))).astype(float)
+    mean = a[y0:y1].reshape(-1, 4).mean(axis=0)
+    quiet = (mean + (a - mean) * 0.7) * np.array([0.6, 0.6, 0.6, 1])
+    quiet = Image.fromarray(np.clip(quiet, 0, 255).astype(np.uint8))
+    mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((w * 0.12, y0, w * 0.88, y1), radius=w * 0.08, fill=round(255 * strength))
+    return Image.composite(quiet, plate, mask.filter(ImageFilter.GaussianBlur(w / 25)))
+
+
+def halo(pip):
+    """A soft dark shadow around the pip, so it reads on any background (invisible on black)."""
+    pad = max(4, pip.width // 6, pip.height // 12)
+    a = Image.new("L", (pip.width + 2 * pad, pip.height + 2 * pad), 0)
+    a.paste(pip.getchannel("A"), (pad, pad))
+    a = a.filter(ImageFilter.GaussianBlur(pad / 2)).point(lambda v: min(255, v * 1.6) * 0.7)
+    out = Image.new("RGBA", a.size, (0, 0, 0, 0))
+    out.putalpha(a)
+    out.alpha_composite(pip, (pad, pad))
+    return out, pad
+
+
 def card(plate, pip, n, top, bottom):
     img = plate.copy()
     w, h = img.size
     span = bottom - top
+    edge = 2 * (min(top, 1 - bottom) - EDGE) * h  # tallest pip that keeps the top and bottom rows on the card
     if n == 1:
         p = fit(pip, w * 0.62, h * min(0.62, span * 1.18))
+        p, pad = halo(p)
         img.alpha_composite(p, (w // 2 - p.width // 2, round(h * (top + bottom) / 2) - p.height // 2))
     else:
         bh = h * span * (0.306 if n >= 9 else 0.388 if n >= 4 else 0.449)
         bw = w * (0.19 if n >= 9 else 0.21 if n >= 7 else 0.26)  # narrower when a centre pip sits between rows
-        p = fit(pip, bw, bh)
+        if pip.width / pip.height < THIN:
+            # thin pips (wands, swords) never touch the next column, only the pip above or below in the same one
+            gap = min(abs(y1 - y2) for i, (x1, y1) in enumerate(LAYOUT[n]) for x2, y2 in LAYOUT[n][i + 1:] if x1 == x2)
+            bh = max(bh, min(bh * 1.35, h * span * gap / 1.08))
+        p = fit(pip, bw, min(bh, edge))
+        p, pad = halo(p)
         for x, y in LAYOUT[n]:
             cx, cy = round(w * x), round(h * (top + span * y))
             img.alpha_composite(p, (cx - p.width // 2, cy - p.height // 2))
@@ -92,6 +133,7 @@ def compose(theme, parts=None, out=None):
     plate = Image.open(os.path.join(parts, "plate.jpg")).convert("RGBA")
     plate = plate.resize((W, round(W * plate.height / plate.width)), Image.LANCZOS)
     top, bottom = theme.get("pipArea", [0.15, 0.8])
+    plate = calm(plate, top, bottom, theme.get("pipCalm"))
     os.makedirs(out, exist_ok=True)
     done = []
     for suit in SUITS:

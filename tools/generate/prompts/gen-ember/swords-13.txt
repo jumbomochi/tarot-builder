@@ -1,0 +1,17 @@
+Use the image-generator subagent (invoke_subagent with TypeName "image-generator") exactly once to create one image. Do not create, edit or delete any other files and do not run shell commands. When it finishes, reply with only the absolute path of the saved image file.
+
+Brief to give the image-generator, verbatim:
+---
+A tarot card illustration. Portrait orientation, 9:16 aspect ratio, full-bleed.
+
+STYLE: Matte pure-black background with generous empty black space. One central subject floating mid-card under a soft overhead spotlight, with a faint oval pool of light beneath it. Figures and animals are smooth porcelain-white and sculptural, faces masked, serene or turned away. Rich molten gold and amber supply all the colour: glowing embers, drifting gold sparks, gold-leaf discs, warm firelight, glass vessels catching golden light. Soft cinematic lighting, painterly 3D digital rendering, high contrast, minimal, quiet and elegant.
+
+SUBJECT - Queen of Swords (Clear-eyed honesty and independent judgment, tempered by experience). A minimal symbolic reinterpretation with one central subject; drop background scenery and keep only the essential figures and symbols floating in the black space.
+Traditional imagery to reinterpret (simplify as the style requires): A queen sits on a stone throne in profile, facing right, holding an upright sword in her right hand and extending her left hand as if in welcome. Her crown and throne are decorated with butterflies, and the throne also bears a crescent moon and a small winged head. Clouds gather below, and a single bird flies high above.
+Key symbols to include: Upright sword, Extended hand, Butterflies, Single bird, Clouds below.
+This is a court card: the Queen of the suit, holding or presenting a long polished silver sword.
+
+STYLE REFERENCE: use the image at tools/generate/.work/gen-ember/style-reference.jpg as the style reference. Match its rendering, palette, lighting, background and finish exactly, but do not copy its subject or composition.
+
+RULES: No text, letters, numbers, captions, titles or logos anywhere in the image. Leave the bottom eighth of the image empty black except for one thin, dim silver horizontal hairline.
+---

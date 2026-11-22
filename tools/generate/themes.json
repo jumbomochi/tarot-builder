@@ -1,5 +1,5 @@
 {
-  "_note": "Each theme describes a look in our own words. Prompts never name the decks or artists that inspired them; `inspiredBy` / `inspiredArtist` are only shown on the site as credit. `plate` describes the empty background for pip cards (Ace to Ten); `pipBackdrop` is the flat colour suit objects are drawn on so they can be cut out (chosen to avoid the theme's palette); `pipArea` is the top/bottom of the pip rows as fractions of the card height.",
+  "_note": "Each theme describes a look in our own words. Prompts never name the decks or artists that inspired them; `inspiredBy` / `inspiredArtist` are only shown on the site as credit. `plate` describes the empty background for pip cards (Ace to Ten); `pipBackdrop` is the flat colour suit objects are drawn on so they can be cut out (chosen to avoid the theme's palette); `pipArea` is the top/bottom of the pip rows as fractions of the card height. Optional `pipCalm` (0 to 1) sets how much a busy background is softened behind the pips; left out, pips.py measures it.",
   "themes": [
     {
       "id": "gen-ember",

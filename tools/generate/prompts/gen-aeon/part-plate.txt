@@ -1,0 +1,16 @@
+Use the image-generator subagent (invoke_subagent with TypeName "image-generator") exactly once to create one image. Do not create, edit or delete any other files and do not run shell commands. When it finishes, reply with only the absolute path of the saved image file.
+
+Brief to give the image-generator, verbatim:
+---
+An empty tarot card background. Portrait orientation, 9:16 aspect ratio, full-bleed.
+
+STYLE: Esoteric Art Deco painting built from projective geometry: radiating rays, interlocking arcs, crystalline facets and overlapping translucent planes. Saturated jewel colours (emerald, sapphire, crimson, saffron, violet) shading into each other. Egyptian, alchemical and astrological motifs. Figures are stylised and statuesque, partly dissolved into the geometry. Visionary, intense, symmetrical, gouache-and-watercolour texture.
+Ignore any mention of figures or subjects in the style: this image is only the background.
+
+BACKGROUND TO PAINT: Radiating Art Deco geometry in muted jewel tones, symmetrical, quieter and darker in the middle, inside the thin black border.
+It must stay empty: no people, animals, objects, emblems, symbols, text or numbers. Small objects will be placed on it later, so keep the middle area calm and uncluttered.
+
+STYLE REFERENCE: use the image at tools/generate/.work/gen-aeon/style-reference.jpg as the style reference. Match its rendering, palette, lighting and finish, but do not copy its subject, composition or background.
+
+RULES: No text, letters, numbers, captions, titles or logos anywhere in the image.
+---
