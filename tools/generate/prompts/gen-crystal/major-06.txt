@@ -1,0 +1,16 @@
+Use the image-generator subagent (invoke_subagent with TypeName "image-generator") exactly once to create one image. Do not create, edit or delete any other files and do not run shell commands. When it finishes, reply with only the absolute path of the saved image file.
+
+Brief to give the image-generator, verbatim:
+---
+A tarot card illustration. Portrait orientation, 9:16 aspect ratio, full-bleed.
+
+STYLE: Luminous fantasy digital painting. Ethereal figures with long flowing hair and gowns, delicate features, glowing skin. Crystal, ice, quartz and starlight everywhere, with soft bloom and sparkling light. Palette of icy blue, violet, silver, pale rose and moonlit white. Enchanted, otherworldly, fairy-tale atmosphere, highly detailed.
+
+SUBJECT - The Lovers (Love, union and choices made from the heart and values). A full fantasy scene based on the traditional card, set in an enchanted crystalline world.
+Traditional imagery to reinterpret (simplify as the style requires): A naked man and woman stand in a garden beneath a large angel with outstretched arms, who appears among clouds with a bright sun behind. Behind the woman is a fruit-bearing tree with a serpent wound around it, and behind the man is a tree whose branches are flames. A tall mountain rises between them in the distance.
+Key symbols to include: Angel above, Tree with serpent, Tree of flames, Nakedness.
+
+STYLE REFERENCE: use the image at tools/generate/.work/gen-crystal/style-reference.jpg as the style reference. Match its rendering, palette, lighting, background and finish exactly, but do not copy its subject or composition.
+
+RULES: No text, letters, numbers, captions, titles or logos anywhere in the image. Soft silver filigree border around the whole image, with no lettering.
+---

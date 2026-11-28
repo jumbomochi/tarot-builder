@@ -1,0 +1,16 @@
+Use the image-generator subagent (invoke_subagent with TypeName "image-generator") exactly once to create one image. Do not create, edit or delete any other files and do not run shell commands. When it finishes, reply with only the absolute path of the saved image file.
+
+Brief to give the image-generator, verbatim:
+---
+A single tarot suit emblem on a plain backdrop, for cutting out. Portrait orientation, 9:16 aspect ratio.
+
+STYLE: Luminous fantasy digital painting. Ethereal figures with long flowing hair and gowns, delicate features, glowing skin. Crystal, ice, quartz and starlight everywhere, with soft bloom and sparkling light. Palette of icy blue, violet, silver, pale rose and moonlit white. Enchanted, otherworldly, fairy-tale atmosphere, highly detailed.
+Render only the object in this style; ignore any mention of figures, scenery or background in the style.
+
+OBJECT: exactly one faceted crystal chalice, centred, standing upright, seen from the front, filling about 60% of the image width. Nothing else: no hands, people, plants, scenery, extra objects, sparks or particles.
+BACKDROP: perfectly flat pure chroma-key green (#00FF00) from edge to edge, with no gradient, texture, vignette, floor, shadow, reflection or border.
+
+STYLE REFERENCE: use the image at tools/generate/.work/gen-crystal/style-reference.jpg as the style reference. Match its rendering, palette, lighting and finish, but do not copy its subject, composition or background.
+
+RULES: No text, letters, numbers, captions, titles or logos anywhere in the image.
+---

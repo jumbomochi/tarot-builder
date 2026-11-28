@@ -1,0 +1,16 @@
+Use the image-generator subagent (invoke_subagent with TypeName "image-generator") exactly once to create one image. Do not create, edit or delete any other files and do not run shell commands. When it finishes, reply with only the absolute path of the saved image file.
+
+Brief to give the image-generator, verbatim:
+---
+A tarot card illustration. Portrait orientation, 9:16 aspect ratio, full-bleed.
+
+STYLE: Luminous fantasy digital painting. Ethereal figures with long flowing hair and gowns, delicate features, glowing skin. Crystal, ice, quartz and starlight everywhere, with soft bloom and sparkling light. Palette of icy blue, violet, silver, pale rose and moonlit white. Enchanted, otherworldly, fairy-tale atmosphere, highly detailed.
+
+SUBJECT - Justice (Fairness, truth and the consequences of our choices). A full fantasy scene based on the traditional card, set in an enchanted crystalline world.
+Traditional imagery to reinterpret (simplify as the style requires): A crowned figure in a red robe sits on a stone throne between two pillars, with a purple veil hung behind. In the right hand an upright double-edged sword points upward, and in the left hand hang golden scales. A white shoe peeks out from beneath the robe.
+Key symbols to include: Upright sword, Scales, Pillars and veil, White shoe.
+
+STYLE REFERENCE: use the image at tools/generate/.work/gen-crystal/style-reference.jpg as the style reference. Match its rendering, palette, lighting, background and finish exactly, but do not copy its subject or composition.
+
+RULES: No text, letters, numbers, captions, titles or logos anywhere in the image. Soft silver filigree border around the whole image, with no lettering.
+---

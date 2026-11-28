@@ -1,0 +1,17 @@
+Use the image-generator subagent (invoke_subagent with TypeName "image-generator") exactly once to create one image. Do not create, edit or delete any other files and do not run shell commands. When it finishes, reply with only the absolute path of the saved image file.
+
+Brief to give the image-generator, verbatim:
+---
+A tarot card illustration. Portrait orientation, 9:16 aspect ratio, full-bleed.
+
+STYLE: Esoteric Art Deco painting built from projective geometry: radiating rays, interlocking arcs, crystalline facets and overlapping translucent planes. Saturated jewel colours (emerald, sapphire, crimson, saffron, violet) shading into each other. Egyptian, alchemical and astrological motifs. Figures are stylised and statuesque, partly dissolved into the geometry. Visionary, intense, symmetrical, gouache-and-watercolour texture.
+
+SUBJECT - Queen of Pentacles (Nurturing, practical care, and a warm, abundant home). A symmetrical, emblematic composition centred on the main figure or symbol, with geometric energy radiating outward to the edges.
+Traditional imagery to reinterpret (simplify as the style requires): A queen sits on an ornate stone throne in a garden, gazing down at the pentacle she cradles in her lap. Her throne is carved with goat heads, fruit, and cherubs, and a bower of roses arches above her. A small rabbit sits in the lower right corner amid lush greenery.
+Key symbols to include: Pentacle in her lap, Rabbit, Rose bower, Goat heads on the throne, Fruit and greenery.
+This is a court card: the Queen of the suit, holding or presenting a spinning disk with a five-pointed star at its hub.
+
+STYLE REFERENCE: use the image at tools/generate/.work/gen-aeon/style-reference.jpg as the style reference. Match its rendering, palette, lighting, background and finish exactly, but do not copy its subject or composition.
+
+RULES: No text, letters, numbers, captions, titles or logos anywhere in the image. Thin black border around the whole image.
+---

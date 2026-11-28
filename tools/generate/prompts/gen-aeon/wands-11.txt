@@ -1,0 +1,17 @@
+Use the image-generator subagent (invoke_subagent with TypeName "image-generator") exactly once to create one image. Do not create, edit or delete any other files and do not run shell commands. When it finishes, reply with only the absolute path of the saved image file.
+
+Brief to give the image-generator, verbatim:
+---
+A tarot card illustration. Portrait orientation, 9:16 aspect ratio, full-bleed.
+
+STYLE: Esoteric Art Deco painting built from projective geometry: radiating rays, interlocking arcs, crystalline facets and overlapping translucent planes. Saturated jewel colours (emerald, sapphire, crimson, saffron, violet) shading into each other. Egyptian, alchemical and astrological motifs. Figures are stylised and statuesque, partly dissolved into the geometry. Visionary, intense, symmetrical, gouache-and-watercolour texture.
+
+SUBJECT - Page of Wands (Curious enthusiasm and a messenger of exciting new ideas). A symmetrical, emblematic composition centred on the main figure or symbol, with geometric energy radiating outward to the edges.
+Traditional imagery to reinterpret (simplify as the style requires): A young man in a tunic decorated with salamanders and a feathered cap stands in a desert landscape, holding a tall wand upright and gazing at its top. Behind him are three pyramid-shaped mounds. His stance is open and attentive, as if announcing something.
+Key symbols to include: Salamanders on tunic, Gazing at the wand, Desert and pyramids, Feathered cap.
+This is a court card: the Page of the suit, holding or presenting a flaming wand.
+
+STYLE REFERENCE: use the image at tools/generate/.work/gen-aeon/style-reference.jpg as the style reference. Match its rendering, palette, lighting, background and finish exactly, but do not copy its subject or composition.
+
+RULES: No text, letters, numbers, captions, titles or logos anywhere in the image. Thin black border around the whole image.
+---
