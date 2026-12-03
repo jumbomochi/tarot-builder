@@ -166,13 +166,7 @@ window.TAROT_DECKS = (window.TAROT_DECKS || []).concat([
   "generated": true,
   "lost": [],
   "pending": [
-   "major-11",
-   "major-12",
-   "major-13",
-   "major-14",
-   "major-15",
    "major-16",
-   "major-17",
    "major-18",
    "major-19",
    "major-20",
